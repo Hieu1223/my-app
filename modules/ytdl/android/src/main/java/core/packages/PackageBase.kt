@@ -6,8 +6,7 @@ import android.os.Build
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 import core.RuntimeManager
-import com.deniscerri.ytdl.core.ZipUtils
-import com.deniscerri.ytdl.database.models.GithubReleaseAsset
+import core.ZipUtils
 import com.google.gson.annotations.SerializedName
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
@@ -79,7 +78,7 @@ abstract class PackageBase {
     }
 
     fun init(context: Context) {
-        val baseDir = File(context.noBackupFilesDir, RuntimeManager.BASENAME)
+        val baseDir = File(context.noBackupFilesDir, RuntimeManager.BASE_DIR)
         val packageDir = File(baseDir, "$packagesRoot/$packageFolderName")
         val prefs = PreferenceManager.getDefaultSharedPreferences(context)
         //try init bundled
