@@ -31,3 +31,20 @@ export interface TranscriptStatusResponse {
   done: boolean;
   msg: string;
 }
+
+// Local storage models
+export interface TranscriptHistory {
+  transcriptId: string;
+  youtubeUrl: string;
+  youtubeVideoId: string;
+  title: string;
+  thumbnailUrl: string;
+  createdAt: number;
+  status: 'processing' | 'completed' | 'failed';
+  data?: TranscriptResult | null;
+}
+
+export interface LoopSelection {
+  startWordIndex: number;
+  endWordIndex: number;
+}
